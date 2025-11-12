@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Offline GPT4All Chatbot</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(145deg, #6e7fdd, #4c56d2);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      justify-content: flex-end;
+    }
+
+    header {
+      background-color: #4c56d2;
+      color: white;
+      padding: 20px 40px;
+      font-size: 22px;
+      font-weight: 600;
+      text-align: center;
+      border-bottom: 2px solid #333;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .chat-container {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 20px;
+      margin: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      max-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .chat-bubble {
+      max-width: 80%;
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      position: relative;
+      font-size: 16px;
+      line-height: 1.5;
+      word-wrap: break-word;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    .user {
+      align-self: flex-end;
+      background: linear-gradient(145deg, #0078ff, #0064d1);
+      color: white;
+      border-top-left-radius: 15px;
+      border-bottom-right-radius: 15px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .bot {
+      align-self: flex-start;
+      background: #f2f2f2;
+      color: #333;
+      border-top-right-radius: 15px;
+      border-bottom-left-radius: 15px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .typing-animation {
+      width: 60px;
+      height: 20px;
+      margin-top: 10px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #ddd, #bbb);
+      animation: typing 1.5s steps(4) infinite;
+      display: inline-block;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes typing {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+
+    form {
+      display: flex;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.9);
+      border-top: 1px solid #ddd;
+      border-radius: 12px;
+      margin: 0 20px 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+
+    textarea {
+      flex: 1;
+      resize: none;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      outline: none;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      transition: box-shadow 0.3s ease;
+    }
+
+    textarea:focus {
+      box-shadow: 0 0 8px rgba(0, 123, 255, 0.6);
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      background-color: #10a37f;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      margin-left: 10px;
+    }
+
+    button:hover {
+      background-color: #0e8f6e;
+      transform: scale(1.05);
+    }
+
+    button:active {
+      background-color: #0c7b5e;
+    }
+
+    @media screen and (max-width: 600px) {
+      .chat-bubble {
+        max-width: 100%;
+      }
+
+      header {
+        font-size: 18px;
+      }
+
+      textarea {
+        font-size: 14px;
+      }
+
+      button {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>Offline GPT4All Chatbot</header>
+
+  <div class="chat-container" id="chat-box">
+    {% if user_message %}
+      <div class="chat-bubble user">{{ user_message }}</div>
+    {% endif %}
+    {% if response %}
+      <div class="chat-bubble bot">{{ response }}</div>
+    {% endif %}
+  </div>
+
+  <form method="POST">
+    <textarea name="message" rows="2" placeholder="Type your message here..." maxlength="500" required></textarea>
+    <button type="submit">Send</button>
+  </form>
+
+  <script>
+    // Auto-scroll to the bottom when a new message is added
+    const chatBox = document.getElementById('chat-box');
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    // Typing indicator logic (if applicable)
+    const typingIndicator = document.createElement('div');
+    typingIndicator.classList.add('chat-bubble', 'bot', 'typing-animation');
+    typingIndicator.setAttribute('id', 'typing-indicator');
+    chatBox.appendChild(typingIndicator);
+
+    // Function to simulate typing
+    function simulateTyping() {
+      setTimeout(() => {
+        document.getElementById('typing-indicator').style.display = 'none';
+        // Add bot response here
+      }, 3000);
+    }
+
+    simulateTyping();
+  </script>
+</body>
+</html>
